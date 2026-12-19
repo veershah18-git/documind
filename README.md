@@ -2,6 +2,15 @@
 
 DocuMind answers questions from your own PDFs and shows **which file and page** each answer came from. If the answer isn't in the documents, it says so instead of guessing.
 
+---
+title: DocuMind
+emoji: 📄
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 8501
+pinned: false
+---
 ## Features
 
 - Upload multiple PDFs; each is split into chunks, embedded and indexed in ChromaDB

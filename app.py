@@ -5,12 +5,20 @@ survive (chat history) lives in st.session_state, and anything expensive
 (embedding model, vector DB) is cached with lru_cache inside src/ingestion.py.
 """
 import streamlit as st
+from src import config
 
 from src.generation import answer_question, format_citations
 from src.ingestion import delete_source, ingest_pdf, list_sources
 
 st.set_page_config(page_title="DocuMind", page_icon="📄")
+# Demo convenience: a fresh container has an empty index, so load the sample handbook once.
+@st.cache_resource
+def load_sample_if_empty():
+    if not list_sources():
+        for pdf in sorted(config.SAMPLE_DIR.glob("*.pdf")):
+            ingest_pdf(str(pdf), pdf.name)
 
+load_sample_if_empty()
 # ---------- session state: chat history lives here ----------
 if "messages" not in st.session_state:
     st.session_state.messages = []
