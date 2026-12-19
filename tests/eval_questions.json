@@ -1,0 +1,23 @@
+[
+  {"question": "What is the minimum attendance required to sit for the end-semester exam?", "page": 2, "keywords": ["75"]},
+  {"question": "How many marks is the end-semester exam worth?", "page": 2, "keywords": ["60"]},
+  {"question": "What is the penalty for submitting a lab assignment late?", "page": 2, "keywords": ["10 percent|10%"]},
+  {"question": "In which week is Midterm Exam 2 held?", "page": 2, "keywords": ["14"]},
+  {"question": "Who teaches AIML401?", "page": 1, "keywords": ["iyer"]},
+  {"question": "In which room does the instructor hold office hours?", "page": 1, "keywords": ["b-214"]},
+  {"question": "What is the primary textbook for the course?", "page": 1, "keywords": ["geron|hands-on"]},
+  {"question": "How is the value of K chosen in K-Means?", "page": 4, "keywords": ["elbow|silhouette"]},
+  {"question": "Which two parameters does DBSCAN use?", "page": 4, "keywords": ["epsilon", "min_samples|min samples"]},
+  {"question": "Which activation function is the default choice for hidden layers?", "page": 5, "keywords": ["relu"]},
+  {"question": "What does the Adam optimizer combine?", "page": 5, "keywords": ["momentum"]},
+  {"question": "What is the F1-score?", "page": 6, "keywords": ["harmonic"]},
+  {"question": "How many folds does the course recommend for cross-validation?", "page": 6, "keywords": ["5|five"]},
+  {"question": "What does an AUC of 0.5 mean?", "page": 6, "keywords": ["random"]},
+  {"question": "Name a remedy for overfitting.", "page": 3, "keywords": ["regulari|dropout|early stopping|more training data|more data"]},
+
+  {"question": "What is the instructor's email address?", "page": null, "keywords": []},
+  {"question": "What is the hostel fee?", "page": null, "keywords": []},
+  {"question": "Who won the 2018 FIFA World Cup?", "page": null, "keywords": []},
+  {"question": "What topics are covered in Unit 5?", "page": null, "keywords": []},
+  {"question": "How many students are enrolled in AIML401?", "page": null, "keywords": []}
+]

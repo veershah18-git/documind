@@ -1,0 +1,8 @@
+venv/
+.env
+.git/
+__pycache__/
+*.pyc
+data/chroma_db/
+assets/
+tests/eval_results.json
