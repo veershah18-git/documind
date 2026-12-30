@@ -1,0 +1,129 @@
+[
+  {
+    "question": "What's the least I need to score in the final paper to pass?",
+    "page": 2,
+    "keywords": [
+      "24"
+    ]
+  },
+  {
+    "question": "If I hand in a lab 3 days late, how much do I lose?",
+    "page": 2,
+    "keywords": [
+      "30"
+    ]
+  },
+  {
+    "question": "Will a lab submitted a week late be marked?",
+    "page": 2,
+    "keywords": [
+      "not"
+    ]
+  },
+  {
+    "question": "How much do both midterms count together?",
+    "page": 2,
+    "keywords": [
+      "30"
+    ]
+  },
+  {
+    "question": "When can I meet Dr. Iyer?",
+    "page": 1,
+    "keywords": [
+      "tuesday"
+    ]
+  },
+  {
+    "question": "CO3 uses which library?",
+    "page": 1,
+    "keywords": [
+      "pytorch"
+    ]
+  },
+  {
+    "question": "Who wrote the reference book?",
+    "page": 1,
+    "keywords": [
+      "bishop"
+    ]
+  },
+  {
+    "question": "Which clustering method doesn't need K beforehand?",
+    "page": 4,
+    "keywords": [
+      "dbscan"
+    ]
+  },
+  {
+    "question": "What should I do to my data before PCA?",
+    "page": 4,
+    "keywords": [
+      "standardi"
+    ]
+  },
+  {
+    "question": "What batch size do the labs use?",
+    "page": 5,
+    "keywords": [
+      "32"
+    ]
+  },
+  {
+    "question": "Why is accuracy a bad metric sometimes?",
+    "page": 6,
+    "keywords": [
+      "imbalance"
+    ]
+  },
+  {
+    "question": "And the second one?",
+    "page": 2,
+    "keywords": [
+      "14"
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "When is Midterm Exam 1?"
+      }
+    ]
+  },
+  {
+    "question": "How many marks is it worth?",
+    "page": 2,
+    "keywords": [
+      "60"
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "What happens in Week 17?"
+      }
+    ]
+  },
+  {
+    "question": "What are its two parameters?",
+    "page": 4,
+    "keywords": [
+      "epsilon",
+      "min_samples|min samples"
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "What is DBSCAN?"
+      }
+    ]
+  },
+  {
+    "question": "What is the pass mark for Unit 5?",
+    "page": null,
+    "keywords": []
+  },
+  {
+    "question": "Which GPU is used in the labs?",
+    "page": null,
+    "keywords": []
+  }
+]

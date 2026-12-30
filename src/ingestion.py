@@ -8,7 +8,7 @@ import chromadb
 from pypdf import PdfReader
 from sentence_transformers import SentenceTransformer
 
-from src import config
+from src import config, keyword_index
 
 
 # lru_cache = load once, reuse everywhere. Loading the model takes seconds,
@@ -74,7 +74,7 @@ def ingest_pdf(pdf_file, filename: str) -> dict:
     embedder = get_embedder()
 
     # Remove old chunks of the same file, so re-uploading never creates duplicates.
-    collection.delete(where={"source": filename})
+    delete_source(filename)
 
     ids, docs, metas = [], [], []
     pages = extract_pages(pdf_file)
@@ -89,21 +89,37 @@ def ingest_pdf(pdf_file, filename: str) -> dict:
     if not docs:
         return {"filename": filename, "pages": 0, "chunks": 0}
 
-    # normalize_embeddings=True keeps vectors at unit length, which is
-    # what cosine similarity expects.
-    embeddings = embedder.encode(docs, normalize_embeddings=True).tolist()
-    collection.upsert(ids=ids, documents=docs, embeddings=embeddings, metadatas=metas)
+    # Write in batches: Chroma rejects very large single writes.
+    # normalize_embeddings=True keeps vectors at unit length, as cosine expects.
+    for i in range(0, len(docs), 500):
+        part = slice(i, i + 500)
+        embeddings = embedder.encode(docs[part], normalize_embeddings=True).tolist()
+        collection.upsert(ids=ids[part], documents=docs[part],
+                          embeddings=embeddings, metadatas=metas[part])
+        keyword_index.add(ids[part], [filename] * len(docs[part]), docs[part])
     return {"filename": filename, "pages": len(pages), "chunks": len(docs)}
+
+
+def sync_keyword_index() -> None:
+    """Rebuild the keyword index if it is out of step (e.g. PDFs indexed by an older version)."""
+    collection = get_collection()
+    if keyword_index.count() == collection.count():
+        return
+    data = collection.get(include=["documents", "metadatas"])
+    for source in keyword_index.list_sources():
+        keyword_index.delete(source)
+    keyword_index.add(data["ids"], [m["source"] for m in data["metadatas"]], data["documents"])
 
 
 def list_sources() -> list[str]:
     """Names of all PDFs currently indexed (for the sidebar in Stage 4)."""
-    data = get_collection().get(include=["metadatas"])
-    return sorted({m["source"] for m in data["metadatas"]})
+    sync_keyword_index()
+    return keyword_index.list_sources()
 
 
 def delete_source(filename: str) -> None:
     get_collection().delete(where={"source": filename})
+    keyword_index.delete(filename)
 
 
 if __name__ == "__main__":

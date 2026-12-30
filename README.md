@@ -34,7 +34,7 @@ flowchart LR
   end
   subgraph Query
     Q[Question] --> QE[Embed question]
-    QE --> R[Top-4 similarity search]
+    QE --> R[Top-6 hybrid search: vectors + BM25]
     R --> G{Best distance under 0.80?}
     G -- no --> NF[Not found]
     G -- yes --> P[Prompt with excerpts and history]
@@ -63,7 +63,7 @@ flowchart LR
 | Chunk size | 800 characters (~200 tokens) | Fits MiniLM's 256-token limit; longer text would be silently truncated |
 | Overlap | 150 characters (~19%) | A sentence cut at a boundary still appears whole in the neighbouring chunk |
 | Chunking unit | Per page | Every chunk has exactly one correct page number, so citations are reliable |
-| Top-k | 4 | Enough context without flooding the prompt |
+| Top-k | 6 | Enough context without flooding the prompt |
 | Temperature | 0 | Factual Q&A should be deterministic |
 | Citations | Model cites `[n]`; code maps `n` to file and page | The model cannot invent page numbers |
 | Not-found logic | Distance threshold 0.80 plus `NOT_FOUND` rule in the prompt | Distance alone fails on near-topic questions; the prompt alone wastes API calls on unrelated ones |
@@ -160,3 +160,8 @@ documind/
 ## License
 
 MIT
+## Many PDFs and benchmarking
+
+- `python ingest_folder.py path/to/pdfs` indexes a whole folder. Bad or scanned files are listed at the end.
+- `python benchmark.py dev-v2.0.json` tests retrieval on SQuAD 2.0 (needs `pip install reportlab`).
+- Unseen half, quantized MiniLM: answer in top 6 for 93.8% (vector-only: 89.0%, top 4: 84.3%). This measures retrieval, not final answers.

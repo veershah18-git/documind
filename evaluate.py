@@ -8,6 +8,7 @@ Usage:
 """
 import argparse
 import json
+import re
 import time
 
 from src import config
@@ -19,15 +20,19 @@ RESULTS_FILE = config.BASE_DIR / "tests" / "eval_results.json"
 
 def keywords_match(answer: str, keywords: list[str]) -> bool:
     """Every keyword must appear; 'a|b' means either a or b is fine."""
-    text = answer.lower()
-    return all(any(alt.strip() in text for alt in kw.lower().split("|"))
-               for kw in keywords)
+    text = re.sub(r"\[[\d,\s]+\]", " ", answer.lower())  # citations are not answers
+
+    def hit(word: str) -> bool:
+        end = r"(?!\.?\d)" if word[-1].isdigit() else ""  # "5" must not match "5.5" or "50"
+        return re.search(r"(?<!\w)(?<!\d\.)" + re.escape(word) + end, text) is not None
+
+    return all(any(hit(alt.strip()) for alt in kw.lower().split("|")) for kw in keywords)
 
 
-def ask(question: str, retries: int = 2, wait: int = 20) -> dict:
+def ask(question: str, history: list[dict] | None = None, retries: int = 2, wait: int = 20) -> dict:
     """Free-tier APIs rate-limit; retry a couple of times before giving up."""
     for attempt in range(retries + 1):
-        result = answer_question(question)  # no chat history: each question stands alone
+        result = answer_question(question, history)
         if result["reason"] != "llm_error":
             return result
         if attempt < retries:
@@ -44,17 +49,19 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--delay", type=float, default=3.0,
                         help="seconds to wait after each LLM call")
+    parser.add_argument("--questions", default=QUESTIONS_FILE.name,
+                        help="question file inside tests/")
     args = parser.parse_args()
 
-    cases = json.loads(QUESTIONS_FILE.read_text(encoding="utf-8"))
+    cases = json.loads((QUESTIONS_FILE.parent / args.questions).read_text(encoding="utf-8"))
     rows = []
 
     for i, case in enumerate(cases, start=1):
-        r = ask(case["question"])
+        r = ask(case["question"], case.get("history"))
         answerable = case["page"] is not None
         retrieved_pages = [c["page"] for c in r["chunks"]]
         cited_pages = [s["page"] for s in r["sources"]]
-        best = r["chunks"][0]["distance"] if r["chunks"] else None
+        best = min((c["distance"] for c in r["chunks"]), default=None)
 
         if answerable:
             retrieval_ok = case["page"] in retrieved_pages

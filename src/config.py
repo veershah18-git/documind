@@ -25,7 +25,10 @@ CHUNK_SIZE = 800
 # still appears whole in the neighbouring chunk.
 CHUNK_OVERLAP = 150
 
-TOP_K = 4  # how many chunks to retrieve per question (used in Stage 2)
+CANDIDATES = 50       # chunks each search method proposes before merging
+RRF_K = 60            # rank-fusion smoothing
+KEYWORD_WEIGHT = 2.0  # BM25 weight relative to vector search (tuned with benchmark.py)
+TOP_K = 6  # how many chunks to retrieve per question (used in Stage 2)
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")  # used in Stage 3
 # --- Stage 3: generation settings ---
